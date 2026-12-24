@@ -23,11 +23,7 @@ brew bundle
 
 # link dotfiles
 ln -s ~/dotfiles/zsh/.zshrc              ~/.zshrc
-ln -s ~/dotfiles/zsh/.zlogin             ~/.zlogin
-ln -s ~/dotfiles/zsh/.zlogout            ~/.zlogout
-ln -s ~/dotfiles/zsh/.zpreztorc          ~/.zpreztorc
 ln -s ~/dotfiles/zsh/.zprofile           ~/.zprofile
-ln -s ~/dotfiles/zsh/.zshenv             ~/.zshenv
 ln -s ~/dotfiles/.gitconfig              ~/.gitconfig
 ln -s ~/dotfiles/.tigrc                  ~/.tigrc
 ln -s ~/dotfiles/nvim/                   ~/.config/nvim
