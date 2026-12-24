@@ -33,6 +33,8 @@ ln -s ~/dotfiles/.tigrc                  ~/.tigrc
 ln -s ~/dotfiles/nvim/                   ~/.config/nvim
 mkdir -p ~/.config/ghostty
 ln -s ~/dotfiles/ghostty/config          ~/.config/ghostty/config
+mkdir -p ~/.config/mise/conf.d
+ln -s ~/dotfiles/mise/common.toml        ~/.config/mise/conf.d/common.toml
 
 # clone my shell commands
 git clone https://github.com/nkzsdy/mylocalbin.git ~/bin
