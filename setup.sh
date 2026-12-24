@@ -36,16 +36,6 @@ mkdir ~/.config/alacritty
 ln -s ~/dotfiles/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
 mkdir -p ~/.config/ghostty
 ln -s ~/dotfiles/ghostty/config          ~/.config/ghostty/config
-ln -s ~/dotfiles/.tmux.conf              ~/.tmux.conf
 
 # clone my shell commands
 git clone https://github.com/nkzsdy/mylocalbin.git ~/bin
-
-# tmux settings
-# true color support
-if !(type infocmp > /dev/null 2>&1); then
-  echo "[ERROR] infocmp not found. Please install for tmux true color support."
-  exit 1
-fi
-infocmp tmux-256color > ~/tmux-256color.info
-tic -xe tmux-256color ~/tmux-256color.info

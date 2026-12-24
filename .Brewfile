@@ -44,7 +44,6 @@ brew "plantuml"
 brew "postgresql@14", restart_service: :changed
 brew "shadowenv"
 brew "tig"
-brew "tmux"
 brew "tree"
 brew "vim"
 brew "jesseduffield/lazygit/lazygit"
