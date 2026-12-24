@@ -1,8 +1,7 @@
+# 全端末で共通の Git 設定。端末ごとに変える値は ~/.gitconfig に書く（そちらが優先される）。
 [user]
   name = Ryota Sakurai
   email = nkzsdy@gmail.com
-[push]
-  default = simple
 [alias]
   a = add
   b = branch
@@ -12,15 +11,13 @@
   l = log
   lg = log --graph
   lo = log --oneline
-  log = log --oneline --graph
   pl = pull
   ps = push
   s = status
   sw = switch
   wt = worktree
 [core]
-  excludesfile = ~/.gitignore_global
-  editor = nvim 
+  editor = nvim
 [ghq]
   root = ~/src
 [init]

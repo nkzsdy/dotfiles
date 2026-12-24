@@ -26,7 +26,8 @@ ln -s ~/dotfiles/bash/.bashrc            ~/.bashrc
 ln -s ~/dotfiles/bash/.bash_profile      ~/.bash_profile
 ln -s ~/dotfiles/zsh/.zshrc              ~/.zshrc
 ln -s ~/dotfiles/zsh/.zprofile           ~/.zprofile
-ln -s ~/dotfiles/.gitconfig              ~/.gitconfig
+mkdir -p ~/.config/git
+ln -s ~/dotfiles/git/config              ~/.config/git/config
 ln -s ~/dotfiles/.tigrc                  ~/.tigrc
 ln -s ~/dotfiles/nvim/                   ~/.config/nvim
 mkdir -p ~/.config/ghostty
