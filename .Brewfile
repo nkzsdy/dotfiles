@@ -45,7 +45,6 @@ brew "postgresql@14", restart_service: :changed
 brew "shadowenv"
 brew "tig"
 brew "tree"
-brew "vim"
 brew "jesseduffield/lazygit/lazygit"
 brew "songmu/tap/blogsync"
 cask "adoptopenjdk"

@@ -30,7 +30,6 @@ ln -s ~/dotfiles/zsh/.zprofile           ~/.zprofile
 ln -s ~/dotfiles/zsh/.zshenv             ~/.zshenv
 ln -s ~/dotfiles/.gitconfig              ~/.gitconfig
 ln -s ~/dotfiles/.tigrc                  ~/.tigrc
-ln -s ~/dotfiles/vim/.vimrc              ~/.vimrc
 ln -s ~/dotfiles/nvim/                   ~/.config/nvim
 mkdir -p ~/.config/ghostty
 ln -s ~/dotfiles/ghostty/config          ~/.config/ghostty/config
