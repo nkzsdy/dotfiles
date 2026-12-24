@@ -1,40 +1,46 @@
-#!/bin/zsh
+#!/usr/bin/env bash
+# この dotfiles を端末に反映する。何度実行してもよい
+set -euo pipefail
+cd "$(dirname "$0")"
+repo=$PWD
 
-# modify key repeat settings
-defaults write -g KeyRepeat -int 1
-defaults write -g InitialKeyRepeat -int 10
+# リポジトリのファイルから、ホームのパスへ symlink を張る。すでに別のものがあれば何もしない
+link() {
+  local src=$repo/$1 dst=$HOME/$2
+  if [[ $(readlink "$dst") == "$src" ]]; then return; fi
+  if [[ -e $dst || -L $dst ]]; then
+    echo "スキップ: ~/$2 はすでにあります"
+    return
+  fi
+  mkdir -p "$(dirname "$dst")"
+  ln -s "$src" "$dst"
+  echo "リンク: ~/$2"
+}
 
-# setup prezto
-git clone --recursive https://github.com/sorin-ionescu/prezto.git "${ZDOTDIR:-$HOME}/.zprezto"
-setopt EXTENDED_GLOB
-for rcfile in "${ZDOTDIR:-$HOME}"/.zprezto/runcoms/^README.md(.N); do
-  ln -s "$rcfile" "${ZDOTDIR:-$HOME}/.${rcfile:t}"
-done
+link bash/.bashrc .bashrc
+link bash/.bash_profile .bash_profile
+link git/config .config/git/config
+link git/ignore .config/git/ignore
+link .tigrc .tigrc
+link nvim .config/nvim
+link ghostty/config .config/ghostty/config
+link mise/common.toml .config/mise/conf.d/common.toml
 
-# setup homebrew
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-(echo; echo 'eval "$(/opt/homebrew/bin/brew shellenv)"') >> ~/.zprofile
-eval "$(/opt/homebrew/bin/brew shellenv)"
-brew upgrade
-brew update
+if [[ $(uname -s) == Darwin ]]; then
+  # キーリピートを速くする
+  defaults write -g KeyRepeat -int 1
+  defaults write -g InitialKeyRepeat -int 10
 
-# install command line tools & applications
-brew bundle
+  if ! command -v brew > /dev/null; then
+    [[ -x /opt/homebrew/bin/brew ]] ||
+      /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  fi
+  brew bundle --file=.Brewfile
+fi
 
-# link dotfiles
-ln -s ~/dotfiles/bash/.bashrc            ~/.bashrc
-ln -s ~/dotfiles/bash/.bash_profile      ~/.bash_profile
-ln -s ~/dotfiles/zsh/.zshrc              ~/.zshrc
-ln -s ~/dotfiles/zsh/.zprofile           ~/.zprofile
-mkdir -p ~/.config/git
-ln -s ~/dotfiles/git/config              ~/.config/git/config
-ln -s ~/dotfiles/git/ignore              ~/.config/git/ignore
-ln -s ~/dotfiles/.tigrc                  ~/.tigrc
-ln -s ~/dotfiles/nvim/                   ~/.config/nvim
-mkdir -p ~/.config/ghostty
-ln -s ~/dotfiles/ghostty/config          ~/.config/ghostty/config
-mkdir -p ~/.config/mise/conf.d
-ln -s ~/dotfiles/mise/common.toml        ~/.config/mise/conf.d/common.toml
-
-# clone my shell commands
-git clone https://github.com/nkzsdy/mylocalbin.git ~/bin
+if command -v mise > /dev/null; then
+  mise install
+else
+  echo "mise を入れてから、もう一度実行してください"
+fi
