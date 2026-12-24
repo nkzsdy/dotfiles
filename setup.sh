@@ -28,6 +28,7 @@ ln -s ~/dotfiles/zsh/.zshrc              ~/.zshrc
 ln -s ~/dotfiles/zsh/.zprofile           ~/.zprofile
 mkdir -p ~/.config/git
 ln -s ~/dotfiles/git/config              ~/.config/git/config
+ln -s ~/dotfiles/git/ignore              ~/.config/git/ignore
 ln -s ~/dotfiles/.tigrc                  ~/.tigrc
 ln -s ~/dotfiles/nvim/                   ~/.config/nvim
 mkdir -p ~/.config/ghostty

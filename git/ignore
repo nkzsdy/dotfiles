@@ -1,0 +1,8 @@
+.tool-versions
+*.local
+
+# playwright-cli install --skills が生成する個人用スキル
+.claude/skills/playwright-cli/
+
+**/.claude/settings.local.json
+.playwright-cli/
