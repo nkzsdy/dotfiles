@@ -32,8 +32,6 @@ ln -s ~/dotfiles/.gitconfig              ~/.gitconfig
 ln -s ~/dotfiles/.tigrc                  ~/.tigrc
 ln -s ~/dotfiles/vim/.vimrc              ~/.vimrc
 ln -s ~/dotfiles/nvim/                   ~/.config/nvim
-mkdir ~/.config/alacritty
-ln -s ~/dotfiles/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
 mkdir -p ~/.config/ghostty
 ln -s ~/dotfiles/ghostty/config          ~/.config/ghostty/config
 
