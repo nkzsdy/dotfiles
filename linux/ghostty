@@ -1,1 +1,4 @@
 copy-on-select = clipboard
+window-width = 100
+window-height = 30
+scrollback-limit = 100000

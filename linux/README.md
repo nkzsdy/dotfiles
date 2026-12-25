@@ -10,3 +10,10 @@ Git の本人情報、アクセス制限、認証情報、端末固有の設定�
 
 スクリプトは既存設定をローカルのバックアップ先に保存し、設定ファイルをコピーします。
 リポジトリの更新は再実行するまで反映されません。バックアップやホームディレクトリの設定全体を Git に追加しないでください。
+
+## 反映範囲
+
+- バックアップ先は `~/.local/state/dev-backup.*`。再実行すると `~/.config/dev/` の Bash・Git・Ghostty 設定と Neovim の `dev_*.lua` を更新します。Bash の端末固有設定は `~/.bashrc.local` に置けます。
+- Neovim は共通の LSP・Treesitter・Snacks と Linux 用の Slim・Jest を読み込みます。既存のテーマと LazyVim の extras は維持します。
+- `~/.tigrc`、`~/.config/git/ignore`、`~/.config/mise/conf.d/common.toml` は未作成の場合だけ追加します。Git ignore はリポジトリへのリンクなので、更新が直接反映されます。
+- mise は Ruby・Node のバージョンファイル読み取り設定だけを取り込みます。ツールのインストールや Node の既定バージョン変更は行いません。

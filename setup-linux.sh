@@ -7,39 +7,64 @@ umask 077
   echo 'Requires Linux with an existing Omarchy LazyVim setup.' >&2
   exit 1
 }
+for src in linux/{bashrc,ghostty,gitconfig,slim.lua,jest.lua} .tigrc git/ignore mise/common.toml \
+  nvim/lua/config/{keymaps,options}.lua nvim/lua/plugins/{snacks,lsp,treesitter}.lua; do
+  [[ -f $src ]] || { echo "Missing: $src" >&2; exit 1; }
+done
+
+mkdir -p ~/.local/state
 backup=$(mktemp -d "$HOME/.local/state/dev-backup.XXXXXXXX")
 echo "Backup: $backup"
-(cd "$HOME" && cp -a --parents .bashrc .config/{git,ghostty,nvim} "$backup/")
-if [[ -e ~/.tigrc ]]; then cp -a ~/.tigrc "$backup/"; fi
-mkdir -p ~/src ~/.config/dev
-cp -a ~/.config/dev "$backup/"
+(
+  cd "$HOME"
+  for path in .bashrc .tigrc .gitconfig .config/{git,ghostty,nvim,dev,mise}; do
+    if [[ -e $path || -L $path ]]; then cp -a --parents "$path" "$backup/"; fi
+  done
+)
+mkdir -p ~/src ~/.config/{dev,git,ghostty,mise/conf.d,nvim/lua/{config,plugins}}
 install -m 600 linux/{bashrc,gitconfig,ghostty} ~/.config/dev/
-install -m 600 .tigrc ~/.tigrc
+if [[ ! -e ~/.tigrc && ! -L ~/.tigrc ]]; then install -m 600 .tigrc ~/.tigrc; fi
 append_once() {
-  if ! grep -Fqx -- "$2" "$1"; then printf '\n%s\n' "$2" >> "$1"; fi
+  if [[ ! -f $1 ]] || ! grep -Fqx -- "$2" "$1"; then printf '\n%s\n' "$2" >> "$1"; fi
 }
 append_once ~/.bashrc '[[ ! -r ~/.config/dev/bashrc ]] || source ~/.config/dev/bashrc'
 append_once ~/.config/ghostty/config 'config-file = ../dev/ghostty'
 if ! git config --global --get-all include.path | grep -Fxq '~/.config/dev/gitconfig'; then
   git config --global --add include.path '~/.config/dev/gitconfig'
 fi
+if ! git config --global --includes --get alias.co >/dev/null; then
+  git config --file ~/.config/dev/gitconfig alias.co checkout
+fi
+if [[ ! -e ~/.config/git/ignore && ! -L ~/.config/git/ignore ]]; then
+  ln -s "$PWD/git/ignore" ~/.config/git/ignore
+fi
+
+# Keep the machine's tool versions and install no tools.
+mise_conf=$HOME/.config/mise/conf.d/common.toml
+if [[ ! -e $mise_conf && ! -L $mise_conf ]]; then
+  { echo '[settings]'; grep '^idiomatic_version_file_enable_tools =' mise/common.toml; } > "$mise_conf"
+fi
+
 nv=$HOME/.config/nvim
 install -m 600 nvim/lua/config/keymaps.lua "$nv/lua/config/dev_keys.lua"
 sed '/^opt\.\(swapfile\|backup\|writebackup\) = false/d' nvim/lua/config/options.lua > "$nv/lua/config/dev_options.lua"
 append_once "$nv/lua/config/keymaps.lua" 'require("config.dev_keys")'
 append_once "$nv/lua/config/options.lua" 'require("config.dev_options")'
-for plugin in snacks slim; do
+for plugin in snacks lsp treesitter; do
   install -m 600 "nvim/lua/plugins/$plugin.lua" "$nv/lua/plugins/dev_$plugin.lua"
 done
+install -m 600 linux/slim.lua "$nv/lua/plugins/dev_slim.lua"
 install -m 600 linux/jest.lua "$nv/lua/plugins/dev_jest.lua"
 python - "$nv/lazyvim.json" <<'PY'
 import json, pathlib, sys
 path = pathlib.Path(sys.argv[1])
 data = json.loads(path.read_text())
 extras = data.setdefault("extras", [])
+before = len(extras)
 for name in ("lang.typescript", "test.core"):
     extra = "lazyvim.plugins.extras." + name
     if extra not in extras:
         extras.append(extra)
-path.write_text(json.dumps(data, indent=2) + "\n")
+if len(extras) != before:
+    path.write_text(json.dumps(data, indent=2) + "\n")
 PY

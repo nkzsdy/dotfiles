@@ -3,7 +3,6 @@
 export EDITOR=nvim VISUAL=nvim
 alias e=nvim d=docker dc='docker compose' g=git la='ls -la' t=tig
 
-HISTCONTROL=ignoreboth
 shopt -s histappend
 _dev_sync_history() { history -a; history -n; }
 if [[ " ${PROMPT_COMMAND[*]} " != *" _dev_sync_history "* ]]; then
@@ -20,3 +19,14 @@ _dev_choose_repository() {
   printf '\n'
 }
 bind -x '"\C-]":_dev_choose_repository'
+
+HISTSIZE=1000000
+HISTFILESIZE=1000000
+HISTCONTROL=ignorespace:erasedups
+bind 'set completion-ignore-case on'
+bind 'set show-all-if-ambiguous on'
+bind 'set colored-stats on'
+bind '"\e[A": history-search-backward'
+bind '"\e[B": history-search-forward'
+if declare -F __git_complete > /dev/null; then __git_complete g git; fi
+[[ ! -r ~/.bashrc.local ]] || source ~/.bashrc.local
