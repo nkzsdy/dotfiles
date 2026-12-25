@@ -1,19 +1,24 @@
 # dotfiles
 
-macOS と Linux で使う設定。
+macOS と Omarchy で使う設定。
 
-## 使い方
+`~/dotfiles` に置く。
 
 ```
 git clone https://github.com/nkzsdy/dotfiles.git ~/dotfiles
-~/dotfiles/setup.sh
 ```
+
+## Omarchy
+
+`~/dotfiles/setup-linux.sh` を実行する。詳しくは [linux/README.md](linux/README.md) を参照。
+
+## macOS
+
+`~/dotfiles/setup.sh` を実行する。
 
 `setup.sh` は、ホームに symlink を張り、ツールを入れる。すでにある設定ファイルは上書きしない。「スキップ」と出たファイルは、中身を確かめて退避してから、もう一度実行する。
 
-Linux では、先に mise、tig、C コンパイラ（Neovim が使う）をパッケージマネージャーで入れておく。
-
-macOS では、最後にログインシェルを Homebrew の bash に変える。
+最後に、ログインシェルを Homebrew の bash に変える。
 
 ```
 echo /opt/homebrew/bin/bash | sudo tee -a /etc/shells
