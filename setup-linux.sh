@@ -7,7 +7,7 @@ umask 077
   echo 'Requires Linux with an existing Omarchy LazyVim setup.' >&2
   exit 1
 }
-for src in linux/{bashrc,ghostty,gitconfig,slim.lua,jest.lua} .tigrc git/ignore mise/common.toml \
+for src in linux/{bashrc,ghostty,slim.lua,jest.lua} bash/common.bash .tigrc git/{common,ignore} mise/common.toml \
   nvim/lua/config/{keymaps,options}.lua nvim/lua/plugins/{snacks,lsp,treesitter}.lua; do
   [[ -f $src ]] || { echo "Missing: $src" >&2; exit 1; }
 done
@@ -22,7 +22,10 @@ echo "Backup: $backup"
   done
 )
 mkdir -p ~/src ~/.config/{dev,git,ghostty,mise/conf.d,nvim/lua/{config,plugins}}
-install -m 600 linux/{bashrc,gitconfig,ghostty} ~/.config/dev/
+ln -sfn "$PWD/linux/bashrc" ~/.config/dev/bashrc
+ln -sfn "$PWD/bash/common.bash" ~/.config/dev/common.bash
+ln -sfn "$PWD/git/common" ~/.config/dev/gitconfig
+ln -sfn "$PWD/linux/ghostty" ~/.config/dev/ghostty
 if [[ ! -e ~/.tigrc && ! -L ~/.tigrc ]]; then install -m 600 .tigrc ~/.tigrc; fi
 append_once() {
   if [[ ! -f $1 ]] || ! grep -Fqx -- "$2" "$1"; then printf '\n%s\n' "$2" >> "$1"; fi
@@ -31,9 +34,6 @@ append_once ~/.bashrc '[[ ! -r ~/.config/dev/bashrc ]] || source ~/.config/dev/b
 append_once ~/.config/ghostty/config 'config-file = ../dev/ghostty'
 if ! git config --global --get-all include.path | grep -Fxq '~/.config/dev/gitconfig'; then
   git config --global --add include.path '~/.config/dev/gitconfig'
-fi
-if ! git config --global --includes --get alias.co >/dev/null; then
-  git config --file ~/.config/dev/gitconfig alias.co checkout
 fi
 if [[ ! -e ~/.config/git/ignore && ! -L ~/.config/git/ignore ]]; then
   ln -s "$PWD/git/ignore" ~/.config/git/ignore

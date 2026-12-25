@@ -1,32 +1,4 @@
-# Interactive Bash only. Omarchy already initializes mise.
+# Omarchy の ~/.bashrc から読み込む設定。mise の初期化は Omarchy がする
 [[ $- == *i* ]] || return
-export EDITOR=nvim VISUAL=nvim
-alias e=nvim d=docker dc='docker compose' g=git la='ls -la' t=tig
-
-shopt -s histappend
-_dev_sync_history() { history -a; history -n; }
-if [[ " ${PROMPT_COMMAND[*]} " != *" _dev_sync_history "* ]]; then
-  PROMPT_COMMAND+=(_dev_sync_history)
-fi
-
-_dev_choose_repository() {
-  local selected
-  selected=$(ghq list -p | fzf --no-multi --prompt='repositories > ' --query="$READLINE_LINE") || return 0
-  [[ -d "$selected" ]] || return 0
-  builtin cd -- "$selected" || return 1
-  READLINE_LINE=
-  READLINE_POINT=0
-  printf '\n'
-}
-bind -x '"\C-]":_dev_choose_repository'
-
-HISTSIZE=1000000
-HISTFILESIZE=1000000
-HISTCONTROL=ignorespace:erasedups
-bind 'set completion-ignore-case on'
-bind 'set show-all-if-ambiguous on'
-bind 'set colored-stats on'
-bind '"\e[A": history-search-backward'
-bind '"\e[B": history-search-forward'
-if declare -F __git_complete > /dev/null; then __git_complete g git; fi
+source ~/.config/dev/common.bash
 [[ ! -r ~/.bashrc.local ]] || source ~/.bashrc.local

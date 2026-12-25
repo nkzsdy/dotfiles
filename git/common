@@ -1,0 +1,21 @@
+# macOS と Omarchy で共通の Git 設定
+[alias]
+  a = add
+  b = branch
+  co = checkout
+  cm = commit
+  d = diff
+  l = log
+  lg = log --graph
+  lo = log --oneline
+  pl = pull
+  ps = push
+  s = status
+  sw = switch
+  wt = worktree
+[core]
+  editor = nvim
+[ghq]
+  root = ~/src
+[init]
+  defaultBranch = main

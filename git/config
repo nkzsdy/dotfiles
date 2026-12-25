@@ -1,24 +1,6 @@
-# 全端末で共通の Git 設定。端末ごとに変える値は ~/.gitconfig に書く（そちらが優先される）。
+# macOS の Git 設定。端末ごとに変える値は ~/.gitconfig に書く（そちらが優先される）。
 [user]
   name = Ryota Sakurai
   email = nkzsdy@gmail.com
-[alias]
-  a = add
-  b = branch
-  co = checkout
-  cm = commit
-  d = diff
-  l = log
-  lg = log --graph
-  lo = log --oneline
-  pl = pull
-  ps = push
-  s = status
-  sw = switch
-  wt = worktree
-[core]
-  editor = nvim
-[ghq]
-  root = ~/src
-[init]
-  defaultBranch = main
+[include]
+  path = ~/dotfiles/git/common
